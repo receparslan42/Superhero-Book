@@ -30,14 +30,9 @@ import com.receparslan.superherobook.model.Superhero
 import com.receparslan.superherobook.ui.theme.dcBlue
 import com.receparslan.superherobook.ui.theme.marvelRed
 
-// The superhero object is declared as a global variable.
-private lateinit var superhero: Superhero
-
 // DetailScreen is a composable function that displays the details of a superhero.
 @Composable
-fun DetailScreen(superheroParam: Superhero, navController: NavController) {
-    superhero = superheroParam // The superhero object is assigned the value of the superheroParam parameter.
-
+fun DetailScreen(superhero: Superhero, navController: NavController) {
     Scaffold(
         topBar = { TopAppBar(superhero.name, if (superhero.publisher == "DC Comics") R.drawable.dc else R.drawable.marvel, navController) },
         modifier = Modifier.fillMaxSize()
@@ -89,5 +84,5 @@ fun DetailScreen(superheroParam: Superhero, navController: NavController) {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewDetailScreen() {
-    DetailScreen(Superhero.Companion.getSuperheroes()[1], rememberNavController())
+    DetailScreen(Superhero.getSuperheroes()[1], rememberNavController())
 }

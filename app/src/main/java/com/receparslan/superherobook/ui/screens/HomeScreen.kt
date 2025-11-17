@@ -53,7 +53,7 @@ fun HomeScreen(navController: NavController) {
                     .padding(8.dp)
                     .clickable {
                         // URLEncoder is used to encode the JSON string.
-                        val encodedString = URLEncoder.encode(Gson().toJson(Superhero.Companion.getMarvelSuperheroes()), "utf-8")
+                        val encodedString = URLEncoder.encode(Gson().toJson(Superhero.getMarvelSuperheroes()), "utf-8")
 
                         // Navigate to the ListScreen with the encoded JSON string.
                         navController.navigate("list_screen/$encodedString")
@@ -67,7 +67,7 @@ fun HomeScreen(navController: NavController) {
                     .padding(8.dp)
                     .clickable {
                         // URLEncoder is used to encode the JSON string.
-                        val encodedString = URLEncoder.encode(Gson().toJson(Superhero.Companion.getDCSuperheroes()), "utf-8")
+                        val encodedString = URLEncoder.encode(Gson().toJson(Superhero.getDCSuperheroes()), "utf-8")
 
                         // Navigate to the ListScreen with the encoded JSON string.
                         navController.navigate("list_screen/$encodedString")

@@ -156,7 +156,7 @@ fun TopAppBar(text: String, id: Int, navController: NavController) {
                     contentDescription = "Localized description"
                 )
             }
-        }, actions = {
+        }   , actions = {
             Box(
                 modifier = Modifier
                     .size(100.dp, 60.dp)
@@ -177,5 +177,5 @@ fun TopAppBar(text: String, id: Int, navController: NavController) {
 @Preview
 @Composable
 private fun ListScreenPreview() {
-    ListScreen(Superhero.Companion.getMarvelSuperheroes(), rememberNavController())
+    ListScreen(Superhero.getMarvelSuperheroes(), rememberNavController())
 }
